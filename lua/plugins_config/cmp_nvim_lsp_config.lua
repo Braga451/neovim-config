@@ -1,7 +1,7 @@
 -- https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md#pyright
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
-require('lspconfig')['clangd'].setup {
+vim.lsp.config('clangd',  {
   capabilities = {
     offsetEncoding = { "utf-8", "utf-16" },
     textDocument = {
@@ -12,9 +12,9 @@ require('lspconfig')['clangd'].setup {
     },
     cmd = { "clangd" },
     filetypes = { "c", "cpp", "objc", "objcpp", "cuda", "proto" }
-}
+})
 
-require('lspconfig')['basedpyright'].setup {
+vim.lsp.config('basedpyright', {
     cmd = { "basedpyright-langserver", "--stdio" },
     filetypes = { "python" },
     settings = {
@@ -26,9 +26,12 @@ require('lspconfig')['basedpyright'].setup {
             }
         }
     }
-}
+})
 
-require('lspconfig')['hls'].setup {
+vim.lsp.config('hls', {
     filetypes = { "haskell", "lhaskell", "cabal" }
-}
+})
+
+vim.lsp.enable('clangd')
+
 -- end
